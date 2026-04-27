@@ -11,7 +11,7 @@
     --transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
     --transition-slow: 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
     
-    --header-height: 80px;
+    --header-height: 70px;
 }
 
 [data-theme="dark"] {
@@ -73,11 +73,11 @@ nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    position: fixed;
+    position: fixed !important;
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 1000;
+    z-index: 99999 !important;
     background-color: transparent;
     transition: var(--transition);
     border-bottom: 1px solid transparent;
@@ -118,6 +118,7 @@ nav.scrolled {
 .nav-links {
     display: flex;
     gap: 24px;
+    align-items: center;
 }
 
 .nav-link {
@@ -374,6 +375,8 @@ nav.scrolled {
     align-items: center;
     background-attachment: fixed;
     text-align: center;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-dark {
@@ -426,9 +429,11 @@ nav.scrolled {
 .page-header {
     background-color: var(--primary);
     padding: 120px 0 80px;
+    margin-top: var(--header-height);
     margin-bottom: 0;
     position: relative;
     border-bottom: 1px solid rgba(164, 113, 72, 0.2);
+    z-index: 1;
 }
 
 .page-header .hero-title, 
@@ -1093,7 +1098,7 @@ footer {
     width: 320px;
     height: 100vh;
     background-color: var(--secondary);
-    z-index: 2000;
+    z-index: 20000;
     display: flex;
     flex-direction: column;
     visibility: hidden;
@@ -1680,7 +1685,17 @@ footer {
 }
 
 /* Specific adjustments for 1024px screen width */
-@media (max-width: 1024px) and (min-width: 992px) {
+@media (max-width: 1024px) {
+    .h2-hero {
+        height: auto !important;
+        flex-direction: column !important;
+    }
+    .h2-hero .row {
+        flex-direction: column !important;
+    }
+    .h2-hero .col-lg-6 {
+        width: 100% !important;
+    }
     .h2-hero-content {
         align-items: flex-start !important;
         justify-content: center !important;
@@ -1832,7 +1847,7 @@ footer {
 }
 
 @media (max-width: 991px) {
-    .h2-hero { flex-direction: column-reverse; }
+    .h2-hero { flex-direction: column !important; }
     .h2-hero-content { padding: 40px 20px; }
     .h2-hero-img-wrap { height: 50vh; }
     .h2-hero-title { font-size: 3.5rem; }
@@ -1875,7 +1890,7 @@ footer {
     visibility: hidden;
     transform: translateY(10px);
     transition: all 0.25s ease;
-    z-index: 1000;
+    z-index: 10001;
 }
 
 .dropdown-menu.show {
@@ -2028,6 +2043,12 @@ footer {
 
 .philosophy-card:hover p {
     opacity: 1;
+}
+
+[data-theme="dark"] .philosophy-card {
+    background-color: #080808;
+    border-color: rgba(194, 141, 94, 0.4);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
 /* --- Portfolio Gallery --- */
@@ -2818,5 +2839,4 @@ html[data-theme="light"] .contact-section .bg-secondary .text-accent {
     z-index: 5;
     pointer-events: none;
 }
-
 
