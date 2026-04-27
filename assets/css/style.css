@@ -1707,11 +1707,11 @@ footer {
     }
 
     .h2-hero-img-pivot {
-        padding-left: 0 !important;
+        padding: 40px 20px !important;
     }
 
     .h2-hero-img-pivot .h2-hero-img-wrap {
-        margin-left: -20px !important;
+        margin: 0 auto !important;
         transform: none !important;
     }
 
