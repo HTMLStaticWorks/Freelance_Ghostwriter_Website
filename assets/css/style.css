@@ -1503,6 +1503,11 @@ footer {
     justify-content: center;
 }
 
+.h2-hero-content .hero-desc {
+    text-align: left;
+    margin-left: 0;
+}
+
 .h2-editorial-line {
     width: 60px;
     height: 2px;
